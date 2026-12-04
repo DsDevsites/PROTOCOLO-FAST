@@ -87,3 +87,16 @@
 @media(prefers-reduced-motion:reduce){
   .home-hero.nexo-hero .helmet-video{animation:none}
 }
+
+/* Ajuste fino da assinatura abaixo do nome da plataforma no cabeçalho. */
+.topbar .brand small{
+  font-size:7px;
+  letter-spacing:1px;
+  line-height:1.2;
+}
+@media(max-width:520px){
+  .topbar .brand small{
+    font-size:6px;
+    letter-spacing:.75px;
+  }
+}

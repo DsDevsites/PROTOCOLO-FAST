@@ -1,9 +1,37 @@
+import { useEffect, useRef } from 'react'
 import { ArrowRight, FileImage, FileText, ScanLine, ShieldCheck, Zap, Files } from 'lucide-react'
 import './nexo-video.css'
 
 const HELMET_VIDEO_URL = 'https://lgvtdmxnkdeibgeqtkjw.supabase.co/storage/v1/object/public/nexo-public-media/videos/nexo-helmet.mp4'
 
 export default function Home({ onSelect }: { onSelect: (module: 'protocol' | 'cards' | 'scanner' | 'pdf' | 'office') => void }) {
+  const helmetVideoRef = useRef<HTMLVideoElement>(null)
+
+  useEffect(() => {
+    const video = helmetVideoRef.current
+    if (!video) return
+
+    video.muted = true
+    video.defaultMuted = true
+    video.loop = true
+    video.playsInline = true
+
+    const startPlayback = () => {
+      const attempt = video.play()
+      if (attempt) attempt.catch(() => {
+        // Retry when the browser allows playback after the page becomes visible.
+      })
+    }
+
+    startPlayback()
+    video.addEventListener('canplay', startPlayback)
+    document.addEventListener('visibilitychange', startPlayback)
+    return () => {
+      video.removeEventListener('canplay', startPlayback)
+      document.removeEventListener('visibilitychange', startPlayback)
+    }
+  }, [])
+
   return <main className="app-shell home-shell">
     <div className="ambient-grid" aria-hidden="true" />
     <header className="topbar">
@@ -17,12 +45,24 @@ export default function Home({ onSelect }: { onSelect: (module: 'protocol' | 'ca
         <p>Inteligência, tecnologia e segurança conectadas em um só lugar. Escolha uma ferramenta para organizar, digitalizar e gerenciar suas operações.</p>
         <div className="hero-status"><span className="status-dot"/> PLATAFORMA OPERACIONAL <b>•</b> SISTEMAS INTEGRADOS</div>
       </div>
-      <div className="nexo-visual" aria-label="Capacete de segurança 3D">
+      <div className="nexo-visual" aria-hidden="true">
         <div className="visual-orbit orbit-one"/><div className="visual-orbit orbit-two"/>
         <div className="visual-crosshair crosshair-a"/><div className="visual-crosshair crosshair-b"/>
         <div className="visual-particle particle-a"/><div className="visual-particle particle-b"/><div className="visual-particle particle-c"/>
         <div className="helmet-glow"/>
-        <video className="helmet-video" autoPlay muted loop playsInline preload="metadata" aria-label="Animação 3D de um capacete de segurança">
+        <video
+          ref={helmetVideoRef}
+          className="helmet-video"
+          autoPlay
+          muted
+          loop
+          playsInline
+          disablePictureInPicture
+          controls={false}
+          preload="auto"
+          tabIndex={-1}
+          aria-hidden="true"
+        >
           <source src={HELMET_VIDEO_URL} type="video/mp4"/>
         </video>
         <div className="visual-caption"><span>EPIs • PREVENÇÃO • CONTROLE</span><i>01 / 05</i></div>

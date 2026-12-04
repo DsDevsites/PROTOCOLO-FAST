@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import Home from './Home'\nimport NexoStudio from './NexoStudio'
+import Home from './Home'
+import NexoStudio from './NexoStudio'
 import CardPrint from './CardPrint'
 import Scanner from './Scanner'
 import PdfOrganizer from './PdfOrganizer'
@@ -131,7 +132,8 @@ export default function App() {
             user_defined_dpi: '300',
           })
           const result = await recognizer.recognize(canvas)
-          allLines.push(...result.data.text.split(/\r?\n/).map(line => line.trim()).filter(Boolean))
+          allLines.push(...result.data.text.split(/\r?
+/).map(line => line.trim()).filter(Boolean))
         }
       }
 
@@ -359,7 +361,8 @@ export default function App() {
   if (activeModule === 'cards') return <CardPrint onBack={() => setActiveModule('home')} />
   if (activeModule === 'scanner') return <Scanner onBack={() => setActiveModule('home')} />
   if (activeModule === 'pdf') return <PdfOrganizer onBack={() => setActiveModule('home')} />
-  if (activeModule === 'office') return <OfficeTools onBack={() => setActiveModule('home')} />\n  if (activeModule === 'studio') return <NexoStudio onBack={() => setActiveModule('home')} />
+  if (activeModule === 'office') return <OfficeTools onBack={() => setActiveModule('home')} />
+  if (activeModule === 'studio') return <NexoStudio onBack={() => setActiveModule('home')} />
 
   return (
     <main className="app-shell">
@@ -405,7 +408,8 @@ export default function App() {
         {busy && <div className="processing"><LoaderCircle className="spin" size={20}/><div><strong>{status || 'Processando imagem…'}</strong><div className="progress"><span style={{ width: progress + '%' }}/></div></div><b>{progress}%</b></div>}
         {recognizedText && !busy && <div className="review-card">
           <div className="review-title"><span><CheckCircle2 size={17}/> TEXTO IDENTIFICADO</span><button className="icon-button" onClick={() => { setRecognizedText(''); setTitleDraft('') }} aria-label="Limpar reconhecimento"><X size={18}/></button></div>
-          <div className="recognized-lines">{recognizedText.split('\n').slice(0, 8).map((line, index) => <button key={index} className={titleDraft === line ? 'recognized-line selected' : 'recognized-line'} onClick={() => setTitleDraft(line)}>{line}<span>{titleDraft === line ? <Check size={15}/> : 'USAR'}</span></button>)}</div>
+          <div className="recognized-lines">{recognizedText.split('
+').slice(0, 8).map((line, index) => <button key={index} className={titleDraft === line ? 'recognized-line selected' : 'recognized-line'} onClick={() => setTitleDraft(line)}>{line}<span>{titleDraft === line ? <Check size={15}/> : 'USAR'}</span></button>)}</div>
           <label className="field-label" htmlFor="title">CONFIRME OU CORRIJA O TÍTULO</label>
           <input id="title" className="title-input" value={titleDraft} onChange={event => setTitleDraft(event.target.value)} placeholder="Nome da atividade" />
           <button className="action-button full" onClick={addTitle}><Plus size={18}/> ADICIONAR AO PROTOCOLO</button>

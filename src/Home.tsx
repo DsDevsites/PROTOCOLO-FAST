@@ -69,7 +69,7 @@ export default function Home({ onSelect }: { onSelect: (module: 'protocol' | 'ca
       </div>
     </section>
     <section className="module-section">
-      <div className="module-section-heading"><div><span className="eyebrow">● AMBIENTE DE TRABALHO</span><h2>Central de ferramentas</h2><p>Selecione um módulo para iniciar.</p></div><span className="module-count">05 MÓDULOS</span></div>
+      <div className="module-section-heading"><div><span className="eyebrow">● AMBIENTE DE TRABALHO</span><h2>Central de ferramentas</h2><p>Selecione um módulo para iniciar.</p></div><span className="module-count">06 MÓDULOS</span></div>
       <div className="module-grid">
         <button className="module-card module-sst" onClick={() => onSelect('sst')}><span className="module-icon"><ClipboardCheck size={28}/></span><span className="module-kicker">06 / SEGURANÇA DO TRABALHO</span><strong>GESTÃO SST</strong><p>Rotina diária do TST, inspeções, registro de desvios e acompanhamento preventivo.</p><span className="module-link">ABRIR SISTEMA <ArrowRight size={17}/></span></button>
         <button className="module-card module-fast" onClick={() => onSelect('protocol')}><span className="module-icon"><Zap size={28}/></span><span className="module-kicker">01 / CONTROLE DE APR</span><strong>PROTOCOLO FAST</strong><p>Leia títulos de APR, agrupe atividades repetidas e gere seu protocolo consolidado.</p><span className="module-link">ABRIR SISTEMA <ArrowRight size={17}/></span></button>
@@ -79,6 +79,6 @@ export default function Home({ onSelect }: { onSelect: (module: 'protocol' | 'ca
         <button className="module-card module-office" onClick={() => onSelect('office')}><span className="module-icon"><Files size={28}/></span><span className="module-kicker">05 / CONVERSÃO</span><strong>WORD • EXCEL • POWERPOINT</strong><p>Visualize planilhas, extraia conteúdo e converta imagens e PDFs.</p><span className="module-link">ABRIR SISTEMA <ArrowRight size={17}/></span></button>
       </div>
     </section>
-    <footer><span>NEXO OPERACIONAL</span><span>CINCO FERRAMENTAS • UM ÚNICO ENDEREÇO</span></footer>
+    <footer><span>NEXO OPERACIONAL</span><span>SEIS FERRAMENTAS • UM ÚNICO ENDEREÇO</span></footer>
   </main>
 }

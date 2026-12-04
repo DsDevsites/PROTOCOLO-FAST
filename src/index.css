@@ -290,3 +290,59 @@
 
 .ai-retry-button{margin-top:10px;background:linear-gradient(100deg,#ff7629,#ff9a45);box-shadow:0 8px 24px rgba(255,118,41,.16)}
 .processing small{display:block;color:#aaa;font-size:10px;margin-top:5px;line-height:1.5}
+
+
+/* NEXO 2026 — ambientação operacional animada (fallback enquanto o vídeo 3D é produzido) */
+body{background:#090b0e}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 76% 23%,rgba(255,132,39,.12),transparent 34%),radial-gradient(ellipse at 12% 80%,rgba(28,75,93,.12),transparent 38%),linear-gradient(135deg,#090b0e,#111216 55%,#090b0e)}
+.home-shell{position:relative;isolation:isolate;max-width:1160px}
+.ambient-grid{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.14;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
+.nexo-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.9fr);align-items:center;gap:24px;min-height:470px;padding:55px 0 34px}
+.hero-copy-block{position:relative;z-index:2}
+.nexo-hero h1{font-size:clamp(48px,7vw,78px);letter-spacing:-4px;margin:21px 0 17px}
+.nexo-hero .hero-copy-block>p{max-width:530px;font-size:14px;line-height:1.9;color:#b0b1b7}
+.hero-status{display:flex;align-items:center;gap:9px;margin-top:28px;color:#8f929a;font:9px 'DM Mono',monospace;letter-spacing:1px}
+.hero-status b{color:#ff873b}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#78d69a;box-shadow:0 0 12px #78d69a}
+.nexo-visual{height:390px;position:relative;display:grid;place-items:center;isolation:isolate}
+.helmet-art{position:relative;z-index:3;width:min(88%,360px);filter:drop-shadow(0 22px 28px rgba(0,0,0,.5));animation:helmetFloat 5.8s ease-in-out infinite}
+.helmet-glow{position:absolute;width:210px;height:150px;border-radius:50%;background:rgba(255,143,40,.18);filter:blur(48px);animation:glowPulse 5s ease-in-out infinite}
+.visual-orbit{position:absolute;left:50%;top:50%;border:1px solid rgba(255,151,76,.22);border-radius:50%;transform:translate(-50%,-50%) rotate(-22deg)}
+.orbit-one{width:340px;height:150px;animation:orbitSpin 22s linear infinite}
+.orbit-two{width:285px;height:245px;border-color:rgba(255,255,255,.09);transform:translate(-50%,-50%) rotate(48deg)}
+.visual-crosshair{position:absolute;width:8px;height:8px;border:1px solid #ff9b56;opacity:.8}
+.crosshair-a{top:18%;right:18%}.crosshair-b{bottom:20%;left:15%;width:5px;height:5px}
+.visual-particle{position:absolute;width:5px;height:5px;border-radius:50%;background:#ff9a50;box-shadow:0 0 14px #ff8a3d}
+.particle-a{top:22%;left:22%;animation:particleDrift 7s ease-in-out infinite}
+.particle-b{right:14%;bottom:26%;animation:particleDrift 9s ease-in-out infinite reverse}
+.particle-c{right:27%;top:14%;width:3px;height:3px;animation:particleDrift 6s ease-in-out infinite}
+.visual-caption{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:78%;display:flex;justify-content:space-between;color:#777d86;font:8px 'DM Mono',monospace;letter-spacing:1.1px}
+.visual-caption i{font-style:normal;color:#ff9a50}
+.module-section{border-top:1px solid rgba(255,255,255,.08);padding-top:30px}
+.module-section-heading{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:19px}
+.module-section-heading h2{font-size:22px;letter-spacing:-.6px;margin:9px 0 5px}
+.module-section-heading p{font-size:11px;color:#8f929a;margin:0}
+.module-count{font:9px 'DM Mono',monospace;letter-spacing:1px;color:#ff9a50;border:1px solid rgba(255,154,80,.25);border-radius:5px;padding:8px 10px}
+.home-shell .module-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:0}
+.home-shell .module-card{min-height:260px;padding:22px;background-color:rgba(22,24,29,.88);backdrop-filter:blur(12px);border-color:rgba(255,255,255,.1);box-shadow:0 12px 35px rgba(0,0,0,.12)}
+.home-shell .module-card:hover{transform:translateY(-4px);border-color:rgba(255,145,75,.65);box-shadow:0 18px 38px rgba(0,0,0,.24),0 0 22px rgba(255,118,41,.07)}
+.home-shell .module-card>strong{font-size:16px;line-height:1.4}
+.home-shell .module-card p{font-size:11px;line-height:1.75}
+@keyframes helmetFloat{0%,100%{transform:translateY(7px) rotate(-2deg)}50%{transform:translateY(-13px) rotate(2deg)}}
+@keyframes glowPulse{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes orbitSpin{from{transform:translate(-50%,-50%) rotate(-22deg)}to{transform:translate(-50%,-50%) rotate(338deg)}}
+@keyframes particleDrift{0%,100%{transform:translate3d(0,0,0);opacity:.45}50%{transform:translate3d(12px,-18px,0);opacity:1}}
+@media(max-width:760px){
+ .nexo-hero{grid-template-columns:1fr;gap:0;padding:42px 0 24px;min-height:0}
+ .nexo-visual{height:260px;grid-row:1}
+ .helmet-art{width:min(70%,280px)}
+ .orbit-one{width:270px;height:120px}.orbit-two{width:230px;height:190px}
+ .visual-caption{bottom:2px;width:85%;font-size:7px}
+ .nexo-hero h1{font-size:clamp(45px,13vw,66px);letter-spacing:-3px}
+ .home-shell .module-grid{grid-template-columns:1fr}
+ .home-shell .module-card{min-height:220px}
+ .module-section-heading h2{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){
+ .helmet-art,.helmet-glow,.orbit-one,.particle-a,.particle-b,.particle-c{animation:none!important}
+}

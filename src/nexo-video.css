@@ -1,0 +1,76 @@
+/* Capacete como elemento de fundo da hero, sem ocupar uma linha própria. */
+.home-hero.nexo-hero{
+  position:relative;
+  isolation:isolate;
+  min-height:460px;
+  padding:64px 0 52px;
+  align-items:center;
+  overflow:hidden;
+}
+.home-hero.nexo-hero .hero-copy-block{
+  position:relative;
+  z-index:5;
+  width:min(58%,560px);
+}
+.home-hero.nexo-hero .nexo-visual{
+  position:absolute;
+  z-index:1;
+  inset:0 -3% 0 auto;
+  width:68%;
+  height:100%;
+  min-height:0;
+  overflow:hidden;
+  pointer-events:none;
+  opacity:.78;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.home-hero.nexo-hero .helmet-video{
+  position:absolute;
+  z-index:2;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  object-fit:contain;
+  object-position:center right;
+  border:0;
+  outline:0;
+  pointer-events:none;
+  user-select:none;
+  filter:drop-shadow(0 22px 34px rgba(0,0,0,.55));
+  mix-blend-mode:screen;
+}
+.home-hero.nexo-hero .helmet-video::-webkit-media-controls,
+.home-hero.nexo-hero .helmet-video::-webkit-media-controls-panel,
+.home-hero.nexo-hero .helmet-video::-webkit-media-controls-play-button,
+.home-hero.nexo-hero .helmet-video::-webkit-media-controls-start-playback-button{
+  display:none !important;
+  -webkit-appearance:none;
+}
+.home-hero.nexo-hero .helmet-glow{z-index:1}
+.home-hero.nexo-hero .visual-orbit,
+.home-hero.nexo-hero .visual-crosshair,
+.home-hero.nexo-hero .visual-particle,
+.home-hero.nexo-hero .visual-caption{z-index:3}
+@media(max-width:760px){
+  .home-hero.nexo-hero{
+    min-height:410px;
+    padding:48px 0 38px;
+  }
+  .home-hero.nexo-hero .hero-copy-block{width:100%;max-width:520px}
+  .home-hero.nexo-hero .nexo-visual{
+    inset:70px -24% 0 auto;
+    width:100%;
+    height:340px;
+    opacity:.38;
+  }
+  .home-hero.nexo-hero .helmet-video{object-position:center right}
+  .home-hero.nexo-hero .visual-caption{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-hero.nexo-hero .helmet-video{animation:none}
+}

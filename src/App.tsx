@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import Home from './Home'
+import Home from './Home'\nimport NexoStudio from './NexoStudio'
 import CardPrint from './CardPrint'
 import Scanner from './Scanner'
 import PdfOrganizer from './PdfOrganizer'
@@ -22,7 +22,7 @@ function normalizeTitle(value: string) {
 function makeId() { return globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}` }
 
 export default function App() {
-  const [activeModule, setActiveModule] = useState<'home' | 'protocol' | 'cards' | 'scanner' | 'pdf' | 'office'>('home')
+  const [activeModule, setActiveModule] = useState<'home' | 'protocol' | 'cards' | 'scanner' | 'pdf' | 'office' | 'studio'>('home')
   const [entries, setEntries] = useState<Entry[]>(() => {
     try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]') as Entry[] } catch { return [] }
   })
@@ -359,7 +359,7 @@ export default function App() {
   if (activeModule === 'cards') return <CardPrint onBack={() => setActiveModule('home')} />
   if (activeModule === 'scanner') return <Scanner onBack={() => setActiveModule('home')} />
   if (activeModule === 'pdf') return <PdfOrganizer onBack={() => setActiveModule('home')} />
-  if (activeModule === 'office') return <OfficeTools onBack={() => setActiveModule('home')} />
+  if (activeModule === 'office') return <OfficeTools onBack={() => setActiveModule('home')} />\n  if (activeModule === 'studio') return <NexoStudio onBack={() => setActiveModule('home')} />
 
   return (
     <main className="app-shell">

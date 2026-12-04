@@ -1,4 +1,4 @@
-/* Capacete como elemento de fundo da hero, sem ocupar uma linha própria. */
+/* O vídeo funciona como fundo de toda a hero; textos e títulos ficam sempre à frente. */
 .home-hero.nexo-hero{
   position:relative;
   isolation:isolate;
@@ -14,34 +14,40 @@
 }
 .home-hero.nexo-hero .nexo-visual{
   position:absolute;
-  z-index:1;
-  inset:0 -3% 0 auto;
-  width:68%;
+  z-index:0;
+  inset:0;
+  width:100%;
   height:100%;
   min-height:0;
   overflow:hidden;
   pointer-events:none;
-  opacity:.78;
-  display:flex;
-  align-items:center;
-  justify-content:center;
+  opacity:.58;
+  display:block;
+}
+.home-hero.nexo-hero .nexo-visual::after{
+  content:"";
+  position:absolute;
+  z-index:3;
+  inset:0;
+  background:linear-gradient(90deg,rgba(10,11,13,.76) 0%,rgba(10,11,13,.43) 38%,rgba(10,11,13,.08) 72%,rgba(10,11,13,.22) 100%),
+             linear-gradient(0deg,rgba(10,11,13,.42),transparent 28%,transparent 76%,rgba(10,11,13,.24));
 }
 .home-hero.nexo-hero .helmet-video{
   position:absolute;
-  z-index:2;
+  z-index:1;
   inset:0;
   display:block;
   width:100%;
   height:100%;
   max-width:none;
   max-height:none;
-  object-fit:contain;
-  object-position:center right;
+  object-fit:cover;
+  object-position:center center;
   border:0;
   outline:0;
   pointer-events:none;
   user-select:none;
-  filter:drop-shadow(0 22px 34px rgba(0,0,0,.55));
+  filter:brightness(.82) saturate(.92);
   mix-blend-mode:screen;
 }
 .home-hero.nexo-hero .helmet-video::-webkit-media-controls,
@@ -51,11 +57,11 @@
   display:none !important;
   -webkit-appearance:none;
 }
-.home-hero.nexo-hero .helmet-glow{z-index:1}
+.home-hero.nexo-hero .helmet-glow{z-index:2}
 .home-hero.nexo-hero .visual-orbit,
 .home-hero.nexo-hero .visual-crosshair,
 .home-hero.nexo-hero .visual-particle,
-.home-hero.nexo-hero .visual-caption{z-index:3}
+.home-hero.nexo-hero .visual-caption{z-index:4}
 @media(max-width:760px){
   .home-hero.nexo-hero{
     min-height:410px;
@@ -63,12 +69,19 @@
   }
   .home-hero.nexo-hero .hero-copy-block{width:100%;max-width:520px}
   .home-hero.nexo-hero .nexo-visual{
-    inset:70px -24% 0 auto;
+    inset:0;
     width:100%;
-    height:340px;
-    opacity:.38;
+    height:100%;
+    opacity:.42;
   }
-  .home-hero.nexo-hero .helmet-video{object-position:center right}
+  .home-hero.nexo-hero .helmet-video{
+    object-fit:cover;
+    object-position:58% center;
+  }
+  .home-hero.nexo-hero .nexo-visual::after{
+    background:linear-gradient(90deg,rgba(10,11,13,.72),rgba(10,11,13,.22)),
+               linear-gradient(0deg,rgba(10,11,13,.35),transparent 55%);
+  }
   .home-hero.nexo-hero .visual-caption{display:none}
 }
 @media(prefers-reduced-motion:reduce){

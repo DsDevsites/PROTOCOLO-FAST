@@ -1,10 +1,10 @@
 import { useEffect, useRef } from 'react'
-import { ArrowRight, FileImage, FileText, ScanLine, ShieldCheck, Zap, Files } from 'lucide-react'
+import { ArrowRight, FileImage, FileText, ScanLine, ShieldCheck, Zap, Files, ClipboardCheck } from 'lucide-react'
 import './nexo-video.css'
 
 const HELMET_VIDEO_URL = 'https://lgvtdmxnkdeibgeqtkjw.supabase.co/storage/v1/object/public/nexo-public-media/videos/nexo-helmet.mp4'
 
-export default function Home({ onSelect }: { onSelect: (module: 'protocol' | 'cards' | 'scanner' | 'pdf' | 'office') => void }) {
+export default function Home({ onSelect }: { onSelect: (module: 'protocol' | 'cards' | 'scanner' | 'pdf' | 'office' | 'sst') => void }) {
   const helmetVideoRef = useRef<HTMLVideoElement>(null)
 
   useEffect(() => {
@@ -71,6 +71,7 @@ export default function Home({ onSelect }: { onSelect: (module: 'protocol' | 'ca
     <section className="module-section">
       <div className="module-section-heading"><div><span className="eyebrow">● AMBIENTE DE TRABALHO</span><h2>Central de ferramentas</h2><p>Selecione um módulo para iniciar.</p></div><span className="module-count">05 MÓDULOS</span></div>
       <div className="module-grid">
+        <button className="module-card module-sst" onClick={() => onSelect('sst')}><span className="module-icon"><ClipboardCheck size={28}/></span><span className="module-kicker">06 / SEGURANÇA DO TRABALHO</span><strong>GESTÃO SST</strong><p>Rotina diária do TST, inspeções, registro de desvios e acompanhamento preventivo.</p><span className="module-link">ABRIR SISTEMA <ArrowRight size={17}/></span></button>
         <button className="module-card module-fast" onClick={() => onSelect('protocol')}><span className="module-icon"><Zap size={28}/></span><span className="module-kicker">01 / CONTROLE DE APR</span><strong>PROTOCOLO FAST</strong><p>Leia títulos de APR, agrupe atividades repetidas e gere seu protocolo consolidado.</p><span className="module-link">ABRIR SISTEMA <ArrowRight size={17}/></span></button>
         <button className="module-card module-cards" onClick={() => onSelect('cards')}><span className="module-icon"><FileImage size={28}/></span><span className="module-kicker">02 / DOCUMENTOS</span><strong>CARTEIRINHAS</strong><p>Organize carteirinhas, prepare folhas A4 e gere PDFs prontos para impressão.</p><span className="module-link">ABRIR SISTEMA <ArrowRight size={17}/></span></button>
         <button className="module-card module-scanner" onClick={() => onSelect('scanner')}><span className="module-icon"><ScanLine size={28}/></span><span className="module-kicker">03 / DIGITALIZAÇÃO</span><strong>SCANNER DE DOCUMENTOS</strong><p>Digitalize páginas, revise informações, organize documentos e gerencie PDFs.</p><span className="module-link">ABRIR SISTEMA <ArrowRight size={17}/></span></button>

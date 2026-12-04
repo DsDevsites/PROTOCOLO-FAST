@@ -1,0 +1,6 @@
+.nexo-visual{overflow:hidden}
+.helmet-video{position:relative;z-index:3;display:block;width:min(100%,520px);height:100%;max-height:390px;object-fit:contain;filter:drop-shadow(0 22px 30px rgba(0,0,0,.55));mix-blend-mode:screen}
+.helmet-glow{z-index:1}
+.visual-orbit,.visual-crosshair,.visual-particle,.visual-caption{z-index:4}
+@media(max-width:760px){.nexo-visual{height:260px}.helmet-video{width:100%;max-height:260px}.visual-caption{bottom:2px}}
+@media(prefers-reduced-motion:reduce){.helmet-video{animation:none}}
